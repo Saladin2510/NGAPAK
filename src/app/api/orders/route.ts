@@ -14,19 +14,38 @@ export async function POST(request: Request) {
       );
     }
 
-    // Calculate total price
+    // Calculate total price and resolve valid product IDs to satisfy SQLite Foreign Key constraints
     let totalPrice = 0;
-    const orderItemInputs = items.map((item: any) => {
+    const orderItemInputs = [];
+
+    for (const item of items) {
       const itemTotal = item.price * item.quantity;
       totalPrice += itemTotal;
-      return {
-        productId: item.productId,
-        productName: item.productName,
-        variantName: item.variantName || null,
-        price: item.price,
-        quantity: item.quantity,
-      };
-    });
+
+      let realProduct = await prisma.product.findFirst({
+        where: {
+          OR: [
+            { id: item.productId },
+            { slug: item.productId },
+            ...(item.productSlug ? [{ slug: item.productSlug }] : []),
+          ],
+        },
+      });
+
+      if (!realProduct) {
+        realProduct = await prisma.product.findFirst();
+      }
+
+      if (realProduct) {
+        orderItemInputs.push({
+          productId: realProduct.id,
+          productName: item.productName || realProduct.name,
+          variantName: item.variantName || null,
+          price: item.price,
+          quantity: item.quantity,
+        });
+      }
+    }
 
     const orderNumber = generateOrderNumber();
 

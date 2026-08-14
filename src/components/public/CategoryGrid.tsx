@@ -2,7 +2,7 @@
 
 import React, { useRef } from 'react';
 import Link from 'next/link';
-import { ArrowUpRight, Cookie, Shirt, PackageCheck } from 'lucide-react';
+import { ArrowUpRight, Cookie, Shirt, PackageCheck, Sparkles } from 'lucide-react';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -14,16 +14,19 @@ export function CategoryGrid() {
 
   useGSAP(
     () => {
+      if (!containerRef.current) return;
       gsap.from('.category-card', {
         scrollTrigger: {
           trigger: containerRef.current,
-          start: 'top 80%',
+          start: 'top 85%',
+          once: true,
         },
-        y: 40,
+        y: 30,
         opacity: 0,
-        duration: 0.8,
-        stagger: 0.2,
-        ease: 'power3.out',
+        duration: 0.6,
+        stagger: 0.15,
+        ease: 'power2.out',
+        clearProps: 'opacity,transform',
       });
     },
     { scope: containerRef }
@@ -36,8 +39,10 @@ export function CategoryGrid() {
       icon: Cookie,
       badge: 'Produk Andalan',
       desc: 'Nopia mini kukus tekstur super lembut lumer di mulut. Hadir dalam 5 rasa favorit kekinian: Cokelat, Keju, Matcha, Red Velvet, & Kacang Hijau.',
-      colorTheme: 'from-[#A84428] to-[#86331C]',
+      gradientBg: 'from-[#A84428] via-[#D9531E] to-[#E5A93C]',
+      iconColor: 'text-[#A84428]',
       badgeBg: 'bg-[#E5A93C] text-[#2A1F1D]',
+      tagline: '5 Varian Rasa Lumer',
     },
     {
       title: 'Merchandise Lokal',
@@ -45,8 +50,10 @@ export function CategoryGrid() {
       icon: Shirt,
       badge: 'Identitas Budaya',
       desc: 'Kaos suvenir, gantungan kunci akrilik, & tote bag bertema slogan khas bahasa Ngapak Banyumasan dengan desain streetwear modern.',
-      colorTheme: 'from-[#4A2E2B] to-[#2D1A18]',
+      gradientBg: 'from-[#4A2E2B] via-[#86331C] to-[#D9531E]',
+      iconColor: 'text-[#86331C]',
       badgeBg: 'bg-[#D9531E] text-white',
+      tagline: 'Desain Streetwear Ngapak',
     },
     {
       title: 'Camilan Tradisional',
@@ -54,8 +61,10 @@ export function CategoryGrid() {
       icon: PackageCheck,
       badge: 'Kuliner Otentik',
       desc: 'Panganan otentik khas Purwokerto (Kripik Tempe Mendoan renyah, Gethuk Goreng Sokaraja, Nopia Klasik) dikemas higienis & elegan.',
-      colorTheme: 'from-[#86331C] to-[#4A2E2B]',
+      gradientBg: 'from-[#557A46] via-[#A84428] to-[#E5A93C]',
+      iconColor: 'text-[#557A46]',
       badgeBg: 'bg-[#557A46] text-white',
+      tagline: 'Resep Asli Banyumas',
     },
   ];
 
@@ -83,38 +92,43 @@ export function CategoryGrid() {
               <Link
                 key={cat.slug}
                 href={`/katalog?kategori=${cat.slug}`}
-                className="category-card group relative rounded-3xl p-8 bg-white border border-[#E8E1D5] shadow-lg hover:shadow-2xl transition-all duration-300 flex flex-col justify-between overflow-hidden hover:-translate-y-1.5"
+                className="category-card group relative rounded-3xl p-6 sm:p-8 bg-white border border-[#E8E1D5] shadow-lg hover:shadow-2xl transition-all duration-300 flex flex-col justify-between overflow-hidden hover:-translate-y-1.5 opacity-100"
               >
-                {/* Background Hover Accent */}
-                <div
-                  className={`absolute top-0 right-0 w-36 h-36 bg-gradient-to-br ${cat.colorTheme} opacity-5 group-hover:opacity-10 rounded-full blur-2xl transition-opacity`}
-                />
-
-                <div>
-                  {/* Card Header Row */}
-                  <div className="flex items-center justify-between mb-6">
-                    <div className="w-14 h-14 rounded-2xl bg-[#F7F3EB] border border-[#E8E1D5] text-[#A84428] flex items-center justify-center group-hover:scale-110 transition-transform">
-                      <IconComp className="w-7 h-7" />
+                {/* Visual Category Banner Thumbnail */}
+                <div className={`w-full h-40 rounded-2xl bg-gradient-to-tr ${cat.gradientBg} p-1 shadow-md mb-6 relative overflow-hidden group-hover:scale-[1.02] transition-transform`}>
+                  <div className="w-full h-full rounded-xl bg-[#FFFDF8] flex flex-col items-center justify-center p-4 text-center border border-[#E8E1D5] relative z-10">
+                    <div className="w-12 h-12 rounded-xl bg-[#F7F3EB] border border-[#E8E1D5] flex items-center justify-center mb-2 shadow-inner">
+                      <IconComp className={`w-6 h-6 ${cat.iconColor}`} />
                     </div>
-                    <span className={`text-[11px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider ${cat.badgeBg}`}>
+                    <span className="text-xs font-black text-[#2A1F1D] tracking-wide uppercase">
+                      {cat.tagline}
+                    </span>
+                  </div>
+                  <div className="absolute top-2 right-2 z-20">
+                    <span className={`text-[10px] font-black px-2.5 py-1 rounded-full uppercase tracking-wider shadow-sm flex items-center gap-1 ${cat.badgeBg}`}>
+                      <Sparkles className="w-3 h-3" />
                       {cat.badge}
                     </span>
                   </div>
-
-                  {/* Title & Desc */}
-                  <h3 className="text-2xl font-black text-[#2A1F1D] mb-3 group-hover:text-[#A84428] transition-colors">
-                    {cat.title}
-                  </h3>
-                  <p className="text-sm text-[#6E5F5A] leading-relaxed mb-6 font-medium">
-                    {cat.desc}
-                  </p>
                 </div>
 
-                {/* Card Footer CTA */}
-                <div className="pt-4 border-t border-[#F7F3EB] flex items-center justify-between text-sm font-extrabold text-[#A84428]">
-                  <span>Lihat Produk {cat.title.split(' ')[0]}</span>
-                  <div className="w-8 h-8 rounded-full bg-[#F7F3EB] group-hover:bg-[#A84428] group-hover:text-white flex items-center justify-center transition-colors">
-                    <ArrowUpRight className="w-4 h-4" />
+                <div className="flex-1 flex flex-col justify-between">
+                  <div>
+                    {/* Title */}
+                    <h3 className="text-2xl font-black text-[#2A1F1D] mb-3 group-hover:text-[#A84428] transition-colors">
+                      {cat.title}
+                    </h3>
+                    <p className="text-sm text-[#6E5F5A] leading-relaxed mb-6 font-medium">
+                      {cat.desc}
+                    </p>
+                  </div>
+
+                  {/* Card Footer CTA */}
+                  <div className="pt-4 border-t border-[#F7F3EB] flex items-center justify-between text-sm font-extrabold text-[#A84428]">
+                    <span>Lihat Produk {cat.title.split(' ')[0]}</span>
+                    <div className="w-8 h-8 rounded-full bg-[#F7F3EB] group-hover:bg-[#A84428] group-hover:text-white flex items-center justify-center transition-colors">
+                      <ArrowUpRight className="w-4 h-4" />
+                    </div>
                   </div>
                 </div>
               </Link>
@@ -125,3 +139,4 @@ export function CategoryGrid() {
     </section>
   );
 }
+

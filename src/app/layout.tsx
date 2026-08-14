@@ -49,11 +49,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" className={`${jakartaSans.variable} ${outfit.variable}`}>
+    <html lang="id" className={`${jakartaSans.variable} ${outfit.variable}`} suppressHydrationWarning>
       <head>
         {/* Structured Data LocalBusiness Schema */}
         <script
+          id="ld-json-schema"
           type="application/ld+json"
+          suppressHydrationWarning
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               '@context': 'https://schema.org',
@@ -96,7 +98,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen flex flex-col bg-[#FFFDF8] text-[#2A1F1D]">
+      <body className="min-h-screen flex flex-col bg-[#FFFDF8] text-[#2A1F1D]" suppressHydrationWarning>
         <CartProvider>
           <SmoothScroll>
             <Navbar />

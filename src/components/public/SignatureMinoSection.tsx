@@ -54,11 +54,28 @@ export function SignatureMinoSection() {
     },
   ];
 
+  const [realProductId, setRealProductId] = useState<string>('mino-kukus-premium-box');
+
+  React.useEffect(() => {
+    async function fetchSignatureProduct() {
+      try {
+        const res = await fetch('/api/products/mino-kukus-premium-box');
+        const json = await res.json();
+        if (json.success && json.data?.id) {
+          setRealProductId(json.data.id);
+        }
+      } catch (err) {
+        console.error('Error fetching signature product ID:', err);
+      }
+    }
+    fetchSignatureProduct();
+  }, []);
+
   const currentFlavorData = flavors.find((f) => f.name === selectedFlavor) || flavors[0];
 
   const handleAddToCart = () => {
     addToCart({
-      productId: 'mino-kukus-premium-box',
+      productId: realProductId,
       productName: 'Mino Kukus Premium Box (Isi 10)',
       productSlug: 'mino-kukus-premium-box',
       variantName: currentFlavorData.name,

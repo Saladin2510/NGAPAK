@@ -12,10 +12,19 @@ export function Navbar() {
   const { totalItems, setIsCartOpen } = useCart();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-
-  const storeStatus = checkStoreOpenStatus('09:00', '21:00');
+  const [storeStatus, setStoreStatus] = useState<{
+    isOpen: boolean;
+    statusText: string;
+    message: string;
+  }>({
+    isOpen: true,
+    statusText: 'BUKA SEKARANG',
+    message: 'Toko Buka (Pukul 09:00 – 21:00 WIB)',
+  });
 
   useEffect(() => {
+    setStoreStatus(checkStoreOpenStatus('09:00', '21:00'));
+
     const handleScroll = () => {
       if (window.scrollY > 20) {
         setScrolled(true);
